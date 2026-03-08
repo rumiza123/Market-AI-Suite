@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketAI Suite v2.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --bg-deep: #0b0f1a;
+            --surface: #161b2c;
+            --accent: #3b82f6;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            color: #e2e8f0;
+        }
+
+        /* Glassmorphism Refined */
+        .glass-card {
+            background: rgba(22, 27, 44, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        /* Animated Gradient Background */
+        .bg-glow {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Typewriter Animation for AI */
+        @keyframes typing {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-content p {
+            animation: typing 0.4s ease forwards;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row overflow-hidden">
+    <div class="bg-glow"></div>
+
+    <!-- Modern Sidebar -->
+    <nav class="w-full md:w-72 border-r border-white/5 flex flex-col p-8 z-10 bg-[#0b0f1a]/80 backdrop-blur-xl">
+        <div class="flex items-center gap-3 mb-12">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/40">
+                <i data-lucide="sparkles" class="text-white w-6 h-6"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tight text-white">Market<span class="text-blue-500 text-2xl">.</span>AI</span>
+        </div>
+
+        <div class="space-y-1 flex-1">
+            <button onclick="switchTab('campaign')" id="nav-campaign" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-white bg-white/10 group">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                <span class="font-medium text-sm">Campaign Hub</span>
+            </button>
+            <button onclick="switchTab('pitch')" id="nav-pitch" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-400 hover:text-white hover:bg-white/5 group">
+                <i data-lucide="wand-2" class="w-5 h-5"></i>
+                <span class="font-medium text-sm">Pitch Crafter</span>
+            </button>
+            <button onclick="switchTab('leads')" id="nav-leads" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-slate-400 hover:text-white hover:bg-white/5 group">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                <span class="font-medium text-sm">Lead Intelligence</span>
+            </button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-600/10 to-purple-600/10 border border-blue-500/20">
+            <p class="text-[10px] uppercase tracking-widest font-bold text-blue-400 mb-2">Groq Credits</p>
+            <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-blue-500 w-[85%]"></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">850 / 1000 requests</p>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden">
+        <header class="h-20 border-b border-white/5 flex items-center justify-between px-10">
+            <div>
+                <h2 id="current-tab-name" class="text-xl font-bold text-white">Campaign Hub</h2>
+                <p class="text-xs text-slate-500">LLaMA 3.3 70B • Real-time Optimization</p>
+            </div>
+            <div class="flex gap-3">
+                <button class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-medium hover:bg-white/10 transition-all">
+                    View History
+                </button>
+                <button class="px-4 py-2 rounded-lg btn-primary text-xs font-bold text-white transition-all">
+                    Export Project
+                </button>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-10 custom-scrollbar">
+            
+            <!-- Tab: Campaign -->
+            <section id="tab-campaign" class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="glass-card p-6 rounded-2xl space-y-4">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Target Audience</label>
+                        <input type="text" id="campaign-audience" class="w-full bg-slate-900/50 border border-white/10 rounded-xl p-3 text-sm focus:border-blue-500 outline-none" placeholder="e.g. B2B SaaS Founders">
+                        
+                        <label class="text-xs font-bold text-slate-500 uppercase">Product Value Prop</label>
+                        <textarea id="campaign-value" class="w-full h-32 bg-slate-900/50 border border-white/10 rounded-xl p-4 text-sm focus:border-blue-500 outline-none resize-none" placeholder="Describe what you solve..."></textarea>
+                        
+                        <button onclick="handleGenerate('campaign')" class="w-full py-4 rounded-xl btn-primary font-bold text-sm flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+                            <i data-lucide="zap" class="w-4 h-4"></i> Generate Blueprint
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 flex flex-col gap-4">
+                    <div id="campaign-output" class="glass-card rounded-2xl p-8 min-h-[500px] relative overflow-hidden">
+                        <div class="ai-content text-slate-300 leading-relaxed text-sm">
+                            <div class="flex flex-col items-center justify-center h-[400px] text-slate-600 text-center">
+                                <i data-lucide="layout" class="w-12 h-12 mb-4 opacity-20"></i>
+                                <p>Fill in your audience details and <br> click Generate to start your campaign.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl flex gap-3 items-center">
+                        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center"><i data-lucide="refresh-cw" class="w-4 h-4 text-blue-400"></i></div>
+                        <input type="text" class="flex-1 bg-transparent border-none outline-none text-sm" placeholder="Refine this output...">
+                        <button class="text-blue-500 font-bold text-sm px-4">Apply</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Pitch Crafter -->
+            <section id="tab-pitch" class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 hidden">
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="glass-card p-6 rounded-2xl space-y-4">
+                        <label class="text-xs font-bold text-slate-500 uppercase">Prospect Profile</label>
+                        <input type="text" id="pitch-prospect" class="w-full bg-slate-900/50 border border-white/10 rounded-xl p-3 text-sm focus:border-blue-500 outline-none" placeholder="e.g. CTO of a Fintech Startup">
+                        
+                        <label class="text-xs font-bold text-slate-500 uppercase">Pain Points to Solve</label>
+                        <textarea id="pitch-pain" class="w-full h-32 bg-slate-900/50 border border-white/10 rounded-xl p-4 text-sm focus:border-blue-500 outline-none resize-none" placeholder="Lack of automation, high security risks..."></textarea>
+                        
+                        <label class="text-xs font-bold text-slate-500 uppercase">Pitch Tone</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button class="p-2 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold">PROFESSIONAL</button>
+                            <button class="p-2 rounded-lg bg-blue-500/20 border border-blue-500/50 text-[10px] font-bold text-blue-400">PERSUASIVE</button>
+                        </div>
+
+                        <button onclick="handleGenerate('pitch')" class="w-full py-4 rounded-xl btn-primary font-bold text-sm flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all mt-4">
+                            <i data-lucide="wand-2" class="w-4 h-4"></i> Craft Sales Pitch
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8">
+                    <div id="pitch-output" class="glass-card rounded-2xl p-8 min-h-[500px]">
+                        <div class="flex flex-col items-center justify-center h-[400px] text-slate-600 text-center">
+                            <i data-lucide="mic" class="w-12 h-12 mb-4 opacity-20"></i>
+                            <p>Craft a personalized pitch by <br> entering prospect details.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Lead Intelligence -->
+            <section id="tab-leads" class="max-w-6xl mx-auto hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="glass-card p-8 rounded-3xl space-y-6">
+                        <h3 class="text-lg font-bold text-white">Lead Qualifier</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Annual Revenue / Budget</label>
+                                <input type="text" id="lead-budget" class="w-full bg-slate-900/50 border border-white/10 rounded-xl p-3 text-sm focus:border-blue-500 outline-none" placeholder="$500k+">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Decision Authority</label>
+                                <select id="lead-authority" class="w-full bg-slate-900/50 border border-white/10 rounded-xl p-3 text-sm focus:border-blue-500 outline-none">
+                                    <option>C-Level / Founder</option>
+                                    <option>VP / Director</option>
+                                    <option>Manager / Individual contributor</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Implementation Timeline</label>
+                                <select id="lead-timeline" class="w-full bg-slate-900/50 border border-white/10 rounded-xl p-3 text-sm focus:border-blue-500 outline-none">
+                                    <option>Within 1 month</option>
+                                    <option>1 - 3 months</option>
+                                    <option>Exploratory (6+ months)</option>
+                                </select>
+                            </div>
+                            <button onclick="handleGenerate('leads')" class="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-500/20 text-white font-bold text-sm mt-4">
+                                Score Lead
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 glass-card rounded-3xl p-8 relative overflow-hidden flex flex-col items-center justify-center text-center">
+                        <div id="leads-output" class="w-full">
+                            <div class="flex flex-col items-center justify-center h-[300px] text-slate-600">
+                                <i data-lucide="target" class="w-12 h-12 mb-4 opacity-20"></i>
+                                <p>Score leads based on BANT <br> (Budget, Authority, Need, Timeline).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        function switchTab(tabId) {
+            const tabs = ['campaign', 'pitch', 'leads'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`tab-${t}`);
+                const nav = document.getElementById(`nav-${t}`);
+                if(section) section.classList.add('hidden');
+                if(nav) nav.classList.remove('text-white', 'bg-white/10');
+            });
+
+            const activeSection = document.getElementById(`tab-${tabId}`);
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            if(activeSection) activeSection.classList.remove('hidden');
+            if(activeNav) activeNav.classList.add('text-white', 'bg-white/10');
+            
+            const titles = { campaign: 'Campaign Hub', pitch: 'Pitch Crafter', leads: 'Lead Intelligence' };
+            document.getElementById('current-tab-name').innerText = titles[tabId];
+        }
+
+        // Updated handleGenerate function for MarketAI Suite
+async function handleGenerate(type) {
+    const container = document.getElementById(`${type}-output`);
+    
+    // Get context based on type with expanded field selection
+    let context = "";
+    if (type === 'campaign') {
+        const audience = document.getElementById('campaign-audience').value;
+        const valueProp = document.getElementById('campaign-value').value;
+        context = `Target Audience: ${audience}. Product Value Proposition: ${valueProp}`;
+    } else if (type === 'pitch') {
+        const prospect = document.getElementById('pitch-prospect').value;
+        const painPoints = document.getElementById('pitch-pain').value;
+        context = `Prospect Profile: ${prospect}. Solving Pain Points: ${painPoints}`;
+    } else if (type === 'leads') {
+        const budget = document.getElementById('lead-budget').value;
+        const authority = document.getElementById('lead-authority').value;
+        const timeline = document.getElementById('lead-timeline').value;
+        context = `Budget: ${budget}, Authority: ${authority}, Timeline: ${timeline}`;
+    }
+
+    // Show sophisticated Loading Skeleton
+    container.innerHTML = `
+        <div class="animate-pulse space-y-6 p-4">
+            <div class="h-8 bg-white/5 rounded-lg w-1/3"></div>
+            <div class="space-y-3">
+                <div class="h-4 bg-white/5 rounded w-full"></div>
+                <div class="h-4 bg-white/5 rounded w-full"></div>
+                <div class="h-4 bg-white/5 rounded w-2/3"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mt-10">
+                <div class="h-24 bg-white/5 rounded-xl"></div>
+                <div class="h-24 bg-white/5 rounded-xl"></div>
+            </div>
+            <div class="flex items-center gap-2 mt-4">
+                <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
+                <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Groq LLaMA 3.3 is analyzing...</span>
+            </div>
+        </div>
+    `;
+
+    try {
+        const response = await fetch('/generate', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json' 
+            },
+            body: JSON.stringify({ type: type, context: context })
+        });
+        
+        const data = await response.json();
+        
+        if (data.result) {
+            // Render the AI output with a modern container
+            container.innerHTML = `
+                <div class="space-y-6 slide-up ai-content">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-[10px] font-bold uppercase tracking-tighter">AI Analysis Complete</span>
+                        <button onclick="navigator.clipboard.writeText(\`${data.result}\`)" class="p-2 hover:bg-white/10 rounded-lg text-slate-500 transition-all">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="prose prose-invert prose-sm max-w-none text-slate-300 leading-relaxed">
+                        ${data.result.replace(/\n/g, '<br>')}
+                    </div>
+                </div>
+            `;
+            // Re-initialize icons for the newly injected copy button
+            lucide.createIcons();
+        } else {
+            container.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full text-red-400 p-8 text-center">
+                    <i data-lucide="alert-circle" class="w-12 h-12 mb-4"></i>
+                    <p class="font-bold">AI Generation Error</p>
+                    <p class="text-xs opacity-70 mt-1">${data.error || 'The model was unable to process this request.'}</p>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+    } catch (err) {
+        container.innerHTML = `
+            <div class="flex flex-col items-center justify-center h-full text-amber-400 p-8 text-center">
+                <i data-lucide="wifi-off" class="w-12 h-12 mb-4"></i>
+                <p class="font-bold">Connection Failed</p>
+                <p class="text-xs opacity-70 mt-1">Please ensure your Flask server is running at http://127.0.0.1:5000</p>
+            </div>
+        `;
+        lucide.createIcons();
+    }
+}
+
+        function renderOutput(type, container) {
+            if (type === 'campaign') {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-[10px] font-bold uppercase">Campaign Strategy</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Targeted Market Penetration</h3>
+                        <p class="text-slate-400">Campaign focused on ROI-driven messaging for enterprise decision makers.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-white/5 border border-white/5">
+                                <h4 class="text-sm font-bold text-blue-400 mb-1">Headline A</h4>
+                                <p class="text-xs text-slate-300">"Stop wasting 40% of your sales budget on low-intent leads."</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white/5 border border-white/5">
+                                <h4 class="text-sm font-bold text-purple-400 mb-1">LinkedIn Post</h4>
+                                <p class="text-xs text-slate-300 italic">"The future of sales isn't more calls—it's smarter data..."</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'pitch') {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-1 rounded bg-purple-500/20 text-purple-400 text-[10px] font-bold uppercase">Elevator Pitch</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">The "Authority-First" Pitch</h3>
+                        <div class="p-6 rounded-2xl bg-slate-900/50 border border-white/5">
+                            <p class="text-lg text-slate-300 leading-relaxed italic">"Hi [Prospect], I've been following your recent moves in automation. Most CTOs I speak with are struggling with security-speed tradeoffs—we've developed a way to bypass that friction entirely..."</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-white/5">
+                                <h4 class="text-xs font-bold text-slate-500 uppercase mb-2">Differentiator</h4>
+                                <p class="text-xs">Proprietary logic reduces overhead by 22%.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white/5">
+                                <h4 class="text-xs font-bold text-slate-500 uppercase mb-2">Call to Action</h4>
+                                <p class="text-xs">"Would you be open to a 10-min workflow audit?"</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'leads') {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center py-6">
+                        <div class="relative w-48 h-48 mb-8">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle cx="96" cy="96" r="80" stroke="currentColor" stroke-width="12" fill="transparent" class="text-slate-800"/>
+                                <circle cx="96" cy="96" r="80" stroke="currentColor" stroke-width="12" fill="transparent" stroke-dasharray="502" stroke-dashoffset="60" class="text-emerald-500"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-5xl font-bold text-white">88</span>
+                                <span class="text-[10px] font-bold text-emerald-400 tracking-widest uppercase mt-1">Hot Lead</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full text-left">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+                                <p class="text-[10px] text-slate-500 uppercase font-bold mb-1">Budget Fit</p>
+                                <p class="text-xs text-white">Strong (within ICP)</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+                                <p class="text-[10px] text-slate-500 uppercase font-bold mb-1">Authority</p>
+                                <p class="text-xs text-white">High (Decision Maker)</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+                                <p class="text-[10px] text-slate-500 uppercase font-bold mb-1">Urgency</p>
+                                <p class="text-xs text-white">Medium (3 Months)</p>
+                            </div>
+                        </div>
+                        <div class="mt-8 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl w-full text-sm text-emerald-200">
+                            <strong>AI Recommendation:</strong> Immediate follow-up required. Lead matches high-conversion profile from Q3 data.
+                        </div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
